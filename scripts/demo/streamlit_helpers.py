@@ -817,7 +817,7 @@ def do_img2img(
                 if filter is not None:
                     samples = filter(samples)
 
-                grid = rearrange(grid, "n b c h w -> (n h) (b w) c")
+                grid = rearrange(samples, "b c h w -> h (b w) c")
                 outputs.image(grid.cpu().numpy())
                 if return_latents:
                     return samples, samples_z
